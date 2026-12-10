@@ -8,8 +8,8 @@
 ## 👥 Thành viên thực hiện & Phân công
 | Thành viên | Nhánh GitHub | Vai trò & Nhiệm vụ chính |
 | :--- | :--- | :--- |
-| **Thành viên A** | `feature/frontend` | Phát triển Frontend (**Next.js 14+ App Router**, Tailwind CSS, Zod + React Hook Form, Context API, Socket.io Client), Hoàn thiện Báo cáo PDF |
-| **Thành viên B** | `feature/backend` | Phát triển Backend (**Node.js, Express, MongoDB Transaction**, JWT + Refresh Token, Socket.io, Nodemailer), Ghép nối API & Deploy (Vercel + Render) |
+| **Huỳnh Trần Thu Thảo** | `feature/frontend` | Phát triển Frontend (**Next.js 14+ App Router**, Tailwind CSS, Zod + React Hook Form, Context API, Socket.io Client), Hoàn thiện Báo cáo PDF |
+| **Nguyễn Thị Thu Tâm** | `feature/backend` | Phát triển Backend (**Node.js, Express, MongoDB Transaction**, JWT + Refresh Token, Socket.io, Nodemailer), Ghép nối API & Deploy (Vercel + Render) |
 
 ## 🛠 Công nghệ & Kiến trúc sử dụng
 * **Frontend:** Next.js 14+ (App Router), Tailwind CSS, React Hook Form + Zod, Context API, Socket.io Client
