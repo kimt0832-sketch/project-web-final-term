@@ -1,8 +1,8 @@
-# 🎬 QuickShow – Hệ thống Đặt vé Xem phim Trực tuyến
+# QuickShow – Hệ thống Đặt vé Xem phim Trực tuyến
 
 Đồ án cuối kỳ môn **Lập trình Web (INT1334)** – Học viện Công nghệ Bưu chính Viễn thông (PTIT – Cơ sở tại TP.HCM).
 
-## 📌 Giới thiệu đề tài
+## Giới thiệu đề tài
 **QuickShow** là ứng dụng Web Fullstack đặt vé xem phim trực tuyến cho phép người dùng duyệt phim đang chiếu, xem thông tin chi tiết, chọn ngày và khung giờ chiếu, tương tác chọn ghế ngồi theo thời gian thực (Realtime) và quản lý lịch sử đặt vé. Hệ thống tích hợp phân hệ Quản trị (Admin) để quản lý danh sách phim, tạo suất chiếu và thống kê doanh thu.
 
 ## 👥 Thành viên thực hiện & Phân công
@@ -17,7 +17,7 @@
 * **Backend:** Node.js, Express.js (MVC Router-Controller), Mongoose ODM, JWT (Access Token & Refresh Token), Socket.io, Nodemailer
 * **Database & Deployment:** MongoDB Atlas (Multi-document ACID Transactions chống trùng ghế), Vercel (Frontend), Render (Backend)
 
-## 📁 Cấu trúc thư mục dự án
+## Cấu trúc thư mục dự án
 ```text
 movies-theatre/
 ├── client/                 # Mã nguồn Frontend (Next.js App Router)
