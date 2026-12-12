@@ -9,7 +9,7 @@ export const mockUsers = [
   }
 ];
 
-const ALL_ACTORS = [
+export const ALL_ACTORS = [
   { name: "Chris Pratt", character: "Peter Quill", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ1Vl4cPlrdipnS5PjfYn8CbI0m18M8T_ftkeBLSFWVg&s=10" },
   { name: "Zoe Saldana", character: "Gamora", imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/56/Zoe_Salda%C3%B1a_at_the_2024_Toronto_International_Film_Festival_2_%28cropped_2%29.jpg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" },
   { name: "Rosa Salazar", character: "Alita", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGKOsmj3It4TrRrmI3RnwrJpvd-b7N9N6llE4WlJNG_A&s" },
