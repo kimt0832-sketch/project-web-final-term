@@ -14,7 +14,7 @@
 ## Công nghệ & Kiến trúc sử dụng
 * **Frontend:** Next.js 14+ (App Router), Tailwind CSS, React Hook Form + Zod, Context API, Socket.io Client
 * **Rendering & Next.js Features:** Kết hợp **ISR** (Trang chủ), **SSR** (Trang chi tiết phim), **CSR** (Sơ đồ chọn ghế realtime) và **Next.js Server Actions**
-* **Backend:** Node.js, Express.js (MVC Router-Controller), Mongoose ODM, JWT (Access Token & Refresh Token), Socket.io, Nodemailer, PDFKit (Xuất vé điện tử PDF)
+* **Backend:** Node.js, Express.js (MVC Router-Controller), Mongoose ODM, JWT (Access Token & Refresh Token), Socket.io, Brevo HTTP API, PDFKit (Xuất vé điện tử PDF)
 * **Testing:** Vitest + Supertest (6 test cases kiểm thử API tự động)
 * **Database & Deployment:** MongoDB Atlas (Multi-document ACID Transactions chống trùng ghế), Vercel (Frontend), Render (Backend)
 
