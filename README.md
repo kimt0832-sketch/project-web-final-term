@@ -9,7 +9,7 @@
 | Thành viên | Nhánh GitHub | Vai trò & Nhiệm vụ chính |
 | :--- | :--- | :--- |
 | **Huỳnh Trần Thu Thảo** | `feature/frontend` | Phát triển Frontend (**Next.js 14+ App Router**, Tailwind CSS, Zod + React Hook Form, Context API, Socket.io Client), Hoàn thiện Báo cáo PDF |
-| **Nguyễn Thị Thu Tâm** | `feature/backend` | Phát triển Backend (**Node.js, Express, MongoDB Transaction**, JWT + Refresh Token, Socket.io, Nodemailer, PDFKit), Kiểm thử tự động (Vitest + Supertest), Ghép nối API & Deploy (Vercel + Render) |
+| **Nguyễn Thị Thu Tâm** | `feature/backend` | Phát triển Backend (**Node.js, Express, MongoDB Transaction**, JWT + Refresh Token, Socket.io, Brevo HTTP API, PDFKit), Kiểm thử tự động (Vitest + Supertest), Ghép nối API & Deploy (Vercel + Render) |
 
 ## Công nghệ & Kiến trúc sử dụng
 * **Frontend:** Next.js 14+ (App Router), Tailwind CSS, React Hook Form + Zod, Context API, Socket.io Client
@@ -86,7 +86,7 @@ JWT_SECRET=<your_jwt_secret>
 JWT_REFRESH_SECRET=<your_jwt_refresh_secret>
 CLIENT_URL=http://localhost:3000
 EMAIL_USER=<your_gmail_address>
-EMAIL_PASS=<your_16_char_gmail_app_password>
+BREVO_API_KEY=<your_brevo_api_key>
 ```
 
 Nạp dữ liệu mẫu vào MongoDB (chạy lần đầu):
