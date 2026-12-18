@@ -1,4 +1,3 @@
-import nodemailer from 'nodemailer';
 import PDFDocument from 'pdfkit';
 
 // Hàm tạo file PDF vé điện tử dạng Buffer
@@ -69,18 +68,10 @@ const generateTicketPDF = (booking, userName) => {
 };
 
 export const sendBookingConfirmationEmail = async ({ to, userName, booking }) => {
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    console.log('Bỏ qua gửi email vì chưa cấu hình EMAIL_USER / EMAIL_PASS trong .env');
+  if (!process.env.BREVO_API_KEY || !process.env.EMAIL_USER) {
+    console.log('Bỏ qua gửi email vì chưa cấu hình BREVO_API_KEY / EMAIL_USER trong .env');
     return;
   }
-
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
 
   const movieTitle = booking.show?.movie?.title || 'Phim QuickShow';
   const showDate = booking.show?.showDate || '';
@@ -90,11 +81,14 @@ export const sendBookingConfirmationEmail = async ({ to, userName, booking }) =>
   // Tạo file PDF đính kèm
   const pdfBuffer = await generateTicketPDF(booking, userName);
 
-  const mailOptions = {
-    from: `"QuickShow Cinema" <${process.env.EMAIL_USER}>`,
-    to,
+  const payload = {
+    sender: {
+      name: 'QuickShow Cinema',
+      email: process.env.EMAIL_USER, 
+    },
+    to: [{ email: to }],
     subject: `Xác nhận đặt vé thành công - ${movieTitle}`,
-    html: `
+    htmlContent: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; background: #121212; color: #ffffff; padding: 24px; border-radius: 12px;">
         <h2 style="color: #F84464; margin-top: 0;">QuickShow – VÉ ĐIỆN TỬ</h2>
         <p>Xin chào <strong>${userName}</strong>,</p>
@@ -110,18 +104,33 @@ export const sendBookingConfirmationEmail = async ({ to, userName, booking }) =>
         <p style="font-size: 13px; color: #a1a1aa;">Vui lòng đưa mã vé này tại quầy soát vé trước giờ chiếu 15 phút. Chúc bạn xem phim vui vẻ!</p>
       </div>
     `,
-    attachments: [
+    attachment: [
       {
-        filename: `Ve-QuickShow-${booking._id}.pdf`,
-        content: pdfBuffer,
-        contentType: 'application/pdf',
+        name: `Ve-QuickShow-${booking._id}.pdf`,
+        content: pdfBuffer.toString('base64'),
       },
     ],
   };
 
   try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log('✅ Gửi email kèm vé PDF thành công! ID:', info.messageId);
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'api-key': process.env.BREVO_API_KEY,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json();
+      console.error('❌ LỖI BREVO API:', errorData);
+      return;
+    }
+
+    const data = await res.json();
+    console.log('✅ Gửi email kèm vé PDF thành công qua Brevo! ID:', data.messageId);
   } catch (err) {
     console.error('❌ LỖI GỬI MAIL CHI TIẾT:', err);
   }
